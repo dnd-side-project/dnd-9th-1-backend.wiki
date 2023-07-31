@@ -11,7 +11,8 @@ Github에서 main branch에 merge 이벤트가 발생하면, **Github Actions에
 추가로 Spring Boot와 Redis를 docker-compose를 이용해서 실행시킵니다. 
 추후 시간이 된다면 AWS RDS를 이용해 MySQL 서버를 구매 후 MySQL Replication을 이용한 Master/Slave 분기 구조를 채택하여 구현합니다. 
 
-### 2023-07-31
+
+## 2023-07-31
 
 - Ubuntu 22.04 LTS, amd64, t2.micro 인스턴스 생성
 - Amazon S3 생성

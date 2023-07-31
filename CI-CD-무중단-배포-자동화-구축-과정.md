@@ -1,5 +1,8 @@
 ## 시스템 아키텍쳐
 
+![image](https://github.com/dnd-side-project/dnd-9th-1-backend/assets/67851124/e17fb897-5899-4782-b607-344a635dbbde)
+
+
 Github에서 main branch에 merge 이벤트가 발생하면, **Github Actions에서 배포 과정을 수행**합니다. 
 배포된 프로젝트가 **AWS S3에 업로드**되어 하나의 빌드 파일로 저장됩니다. 이 때, CodeDeploy는 Github Actions에게 배포 이벤트를 알려주고, CodeDeploy는 S3에게 빌드 파일을 요청합니다. 빌드 파일을 넘겨 받게 되면, AWS CodeDeployAgent를 이용해 **실제 배포를 진행**합니다. 
 
@@ -8,6 +11,11 @@ Github에서 main branch에 merge 이벤트가 발생하면, **Github Actions에
 추가로 Spring Boot와 Redis를 docker-compose를 이용해서 실행시킵니다. 
 추후 시간이 된다면 AWS RDS를 이용해 MySQL 서버를 구매 후 MySQL Replication을 이용한 Master/Slave 분기 구조를 채택하여 구현합니다. 
 
-1. EC2 생성
-2023-07-31 : Ubuntu 22.04 LTS, amd64, t2.micro 인스턴스 생성
+### 2023-07-31
 
+- Ubuntu 22.04 LTS, amd64, t2.micro 인스턴스 생성
+- Amazon S3 생성
+- AWS Certificate Manager 에서 SSL 인증서 발급하여 가비아 도메인 등로 
+- 서버에 Docker(v24.0.5), Docker-compose (v2.5.0) 설치
+- CodeDeploy 애플리케이션 생성 후 `appspec.yml`을 프로젝트 루트에 작성
+- 로컬 프로젝트에서 `Dockerfile` 작성 (`-Dspring.profiles.active=prod`로 프로파일 설정 추가하기)

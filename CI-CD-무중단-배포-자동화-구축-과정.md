@@ -20,3 +20,9 @@ Github에서 main branch에 merge 이벤트가 발생하면, **Github Actions에
 - 서버에 Docker(v24.0.5), Docker-compose (v2.5.0) 설치
 - CodeDeploy 애플리케이션 생성 후 `appspec.yml`을 프로젝트 루트에 작성
 - 로컬 프로젝트에서 `Dockerfile` 작성 (`-Dspring.profiles.active=prod`로 프로파일 설정 추가하기)
+
+## 2023-08-01
+- 프로젝트(./github/workflows)에 deploy.yml, build.yml 작성하기
+- Github Actions에서 사용할 secrets 설정
+- 프로젝트에 deploy.sh 파일 작성하기
+- 정상 작동하는지 테스트하기

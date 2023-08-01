@@ -26,5 +26,6 @@ Github에서 main branch에 merge 이벤트가 발생하면, **Github Actions에
 
 - Github Actions에서 사용할 secrets 설정 (`APPLICATION_AWS`)
 - 프로젝트에 [`deploy.sh`](https://github.com/dnd-side-project/dnd-9th-1-backend/blob/main/deploy.sh) 파일 작성
+- CodeDeploy 애플리케이션, 배포 그룹 생성 및 `deploy.yml`에 코드 추가. EC2에 CodeDeploy-Agent를 설치하여 AWS CodeDeploy와 EC2의 통신을 수행
 - EC2에 NginX 설치하고 nginx 설정 파일 생성 (`nginx.green.conf`, `nginx.blue.conf`) 
 - github push를 이용한 github actions 테스트 진행

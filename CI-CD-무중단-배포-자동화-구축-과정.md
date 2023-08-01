@@ -22,7 +22,7 @@ Github에서 main branch에 merge 이벤트가 발생하면, **Github Actions에
 - 로컬 프로젝트에서 `Dockerfile` 작성 (`-Dspring.profiles.active=prod`로 프로파일 설정 추가하기)
 
 ## 2023-08-01
-- 프로젝트(./github/workflows)에 deploy.yml, build.yml 작성하기
+- 프로젝트(./github/workflows)에 deploy.yml, build.yml 작성
 
 `build.yml`
 ```yml
@@ -83,11 +83,81 @@ jobs:
 
 `deploy.yml`
 ```yml
-
+name: Backend - CD
+on: 
+  push: 
+    branches: ["dev"]
+permissions: 
+  contents: read
+jobs: 
+  build:
+    runs-on: ubuntu-latest
+    steps: 
+    - uses: actions/checkout@v3
+    - name: Set up JDK 11
+      uses: actions/setup-java@v3
+      with: 
+        java-version: '11'
+        distribution: 'temurin'
+    - name: Gradle Caching
+      uses: actions/cache@v3
+      with: 
+        path: | 
+          ~/.gradle/caches
+          ~/.gradle/wrapper
+        key: ${{  runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties')
+        restore-keys: |
+          ${{ runner.os }}-gradle-
+    - name: Make application.yml 
+      run: | 
+        cd ./src/main
+        mkdir resources
+        cd ./resources
+        touch ./application.yml
+        touch ./application-aws.yml
+        touch ./application-app.yml
+        echo "$APPLICATION" > ./application.yml
+        echo "$APPLICATION_APP" > ./application-app.yml
+        echo "$APPLICATION_AWS" > ./application-aws.yml
+      env: 
+        APPLICATION: ${{  secrets.APPLICATION }}
+        APPLICATION_AWS: ${{  secrets.APPLICATION_AWS }}
+        APPLICATION_APP: ${{  secrets.APPLICATION_APP }}
+      shell: 
+        bash
+    - name: Gradle Authorization
+      run: chmod +x gradlew
+    - name: Gradle Bulid Run
+      run: ./gradlew bootjar
+      
+    - name: Create Zip files
+      run: |
+        mkdir deploy
+        cp ./docker/docker-compose.yml ./deploy/
+        cp ./appspec.yml ./deploy/
+        cp ./docker/Dockerfile ./deploy/
+        cp ./scripts/*.sh ./deploy/
+        cp ./build/libs/*.jar ./deploy/
+        zip -r -qq -j ./dnd-9th-1-backend.zip ./deploy
+    - name: Connecting to AWS
+      uses: aws-actions/configure-aws-credentials@v1
+      with: 
+        aws-access-key-id: ${{  secrets.AWS_ACCESS_KEY_ID }}
+        aws-secret-access-key: ${{  secrets.AWS_SECRET_ACCESS_KEY }}
+        aws-region: ${{ secrets.AWS_REGION  }}
+    - name: Upload File to S3
+      run: | 
+        aws s3 cp \
+        --region ap-northeast-2 \
+        ./dnd-9th-1-backend.zip s3://backend-rex-bucket
+    - name: Request to CodeDeploy
+      run: aws deploy create-deployment --aplication-name backend-deploy-group
+        --deployment-config-name CodeDeployDefault.OneAtATime
+        --deployment-group-name backend-deploy-group
+        --s3-location bucket=backend-rex-bucket,bundleType=zip,key=dnd-9th-1-backend.zip
 ```
-- 
-- Github Actions에서 사용할 secrets 설정
-- 프로젝트에 deploy.sh 파일 작성하기
+- Github Actions에서 사용할 secrets 설정 (APPLICATION, APPLICATIO_AWS, APPLICATION_APP)
+- 프로젝트에 deploy.sh 파일 작성
 ```sh
 #!/bin/bash
 

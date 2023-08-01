@@ -22,7 +22,7 @@ Github에서 main branch에 merge 이벤트가 발생하면, **Github Actions에
 - 로컬 프로젝트에서 `Dockerfile` 작성 (`-Dspring.profiles.active=prod`로 프로파일 설정 추가하기)
 
 ## 2023-08-01
-- 프로젝트(./github/workflows)에 deploy.yml, build.yml 작성
+- 프로젝트(./github/workflows)에 `deploy.yml`, `build.yml` 작성
 
 `build.yml`
 ```yml
@@ -158,6 +158,7 @@ jobs:
 ```
 - Github Actions에서 사용할 secrets 설정 (APPLICATION, APPLICATIO_AWS, APPLICATION_APP)
 - 프로젝트에 deploy.sh 파일 작성
+
 ```sh
 #!/bin/bash
 
@@ -190,4 +191,5 @@ fi
     echo "======================= 배포 완료 ======================= " >> /home/ubuntu/deploy.log
     echo >> /home/ubuntu/deploy.log
 ```
-- 정상 작동하는지 테스트하기
+- EC2에 NginX 설치하고 nginx 설정 파일 생성 (`nginx.green.conf`, `nginx.blue.conf`) 
+- github push를 이용한 github actions 테스트 진행

@@ -23,6 +23,101 @@ Github에서 main branch에 merge 이벤트가 발생하면, **Github Actions에
 
 ## 2023-08-01
 - 프로젝트(./github/workflows)에 deploy.yml, build.yml 작성하기
+
+`build.yml`
+```yml
+name: Java CI with Gradle
+
+on:
+  pull_request:
+    branches: [ "main", "dev"]
+  push: 
+    branches: ["dev"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+    - name: Set up JDK 11
+      uses: actions/setup-java@v3
+      with:
+        java-version: '11'
+        distribution: 'temurin'
+    - name: Gradle Caching
+      uses: actions/cache@v3
+      with: 
+        path: | 
+          ~/.gradle/caches
+          ~/.gradle/wrapper
+        key: ${{  runner.os  }}-gradle-${{  hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+        restore-keys: | 
+          ${{ runner.os }}-gradle-
+    - name: Make application.yml
+      run: | 
+        cd ./src/main
+        mkdir resources
+        cd ./resources
+        touch ./application.yml
+        touch ./application-aws.yml
+        touch ./application-app.yml
+        echo "$APPLICATION_APP" > ./application-app.yml
+        echo "$APPLICATION" > ./application.yml
+        ehco "$APPLICATION_AWS" > ./application-aws.yml
+      env: 
+        APPLICATION_APP: ${{   secrets.APPLICATION_APP  }}
+        APPLICATION: ${{  secrets.APPLCICATION  }}
+        APPLICATION_AWS: ${{  secrets.APPLICATION_AWS }}
+      shell:
+        bash 
+    - name: Gradle Authorization
+      run: chmod +x gradlew
+    - name: Gradle Build Run
+      run: ./gradlew bootjar
+```
+
+`deploy.yml`
+```yml
+
+```
+- 
 - Github Actions에서 사용할 secrets 설정
 - 프로젝트에 deploy.sh 파일 작성하기
+```sh
+#!/bin/bash
+
+cd /home/ubuntu/app
+DOCKER_APP_NAME=spring
+
+EXIST_BLUE=$(sudo docker-compose -p ${DOCKER_APP_NAME}-blue -f docker-compose.blue.yml ps | grep Up)\
+
+echo "배포 시작일자 :  $(date +%Y)-$(date +%m)-$(date +%d) $(date +%H):$(date +%M):$(date +%S) >> /home/ubuntu/deploy.log
+
+# green이 실행 중이면 blue up
+if [ -z "$EXIST_BLUE" ]; then
+    echo "blue 배포 시작" : $(date +%Y)-$(date +%m)-$(date +%d) $(date +%H):$(date +%M):$(date +%S)" >> /home/ubuntu/deploy.log
+        sudo docker-compose -p ${DOCKER_APP_NAME}-blue -f docker-compose.blue.yml up -d --build
+    sleep 30
+    echo "green 중단 시작" : $(date +%Y)-$(date +%m)-$(date +%d) $(date +%H):$(date +%M):$(date +%S)" >> /home/ubuntu/deploy.log
+        sudo docker-compose -p ${DOCKER_APP_NAME}-green -f docker-compose.green.yml down
+        sudo docker image prune -af
+    echo "green 중단 완료" : $(date +%Y)-$(date +%m)-$(date +%d) $(date +%H):$(date +%M):$(date +%S)" >> /home/ubuntu/deploy.log
+else
+    echo "green 배포 시작: $(date +%Y)-$(date +%m)-$(date +%d) $(date +%H):$(date +%M):$(date +%S)"  >> /home/ubuntu/deploy.lo
+        sudo docker-compose -p ${DOCKER_APP_NAME}-green -f docker-compose.green.yml up -d --build
+    sleep 30
+    echo "blue 중단 시작: $(date +%Y)-$(date +%m)-$(date +%d) $(date +%H):$(date +%M):$(date +%S)"  >> /home/ubuntu/deploy.log
+        sudo docker-compose -p ${DOCKER_APP_NAME}-blue -f docker-compose.blue.yml down
+        sudo docker image prune -af
+    echo "blue 중단 완료 : $(date +%Y)-$(date +%m)-$(date +%d) $(date +%H):$(date +%M):$(date +%S)" >> /home/ubuntu/deploy.log
+fi
+    echo "배포 종료 : $(date +%Y)-$(date +%m)-$(date +%d) $(date +%H):$(date +%M):$(date +%S)"  >> /home/ubuntu/deploy.log
+    echo "======================= 배포 완료 ======================= " >> /home/ubuntu/deploy.log
+    echo >> /home/ubuntu/deploy.log
+```
 - 정상 작동하는지 테스트하기

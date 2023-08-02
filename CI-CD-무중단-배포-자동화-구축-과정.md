@@ -15,7 +15,6 @@ Github에서 main branch에 merge 이벤트가 발생하면, **Github Actions에
 
 
 ## 2023-07-31
-
 - Ubuntu 22.04 LTS, amd64, t2.micro 인스턴스 생성
 - Amazon S3 생성
 - AWS Certificate Manager 에서 SSL 인증서 발급하여 가비아 도메인 등로 
@@ -33,9 +32,22 @@ Github에서 main branch에 merge 이벤트가 발생하면, **Github Actions에
 - CodeDeploy 애플리케이션, 배포 그룹 생성 및 `deploy.yml`에 코드 추가. EC2에 CodeDeploy-Agent를 설치하여 AWS CodeDeploy와 EC2의 통신을 수행
 - EC2에 NginX 설치하고 nginx 설정 파일 생성 (`nginx.green.conf`, `nginx.blue.conf`) 
 
-- github push를 이용한 github actions 테스트 진행 (실패 ㅜㅜ) 
+- github push를 이용한 github actions 테스트 진행
+
+![image](https://github.com/dnd-side-project/dnd-9th-1-backend/assets/67851124/d67e82b0-d75e-45a0-8f76-cf8591235fa4)
+
 
 ## 2023-08-02
+### 👻 Trouble Shooting 
+Github Actions에서 Gradle 빌드 시 플러그인을 찾을 수 없다는 에러가 뜨는 오류가 있었다.
+```
+Could not resolve org.springframework.boot:spring-boot-gradle-plugin:3.0.9.
+```
+문제는 Spring Boot 3.x 이상의 버전과 Java 11 버전을 사용하는 것이었다.  https://jojoldu.tistory.com/698 이 블로그를 참고해서 17버전을 사용해야함을 알게 되었고,  `build.yml`을 수정해서 17 버전으로 JDK를 다운로드 받도록 하여 문제를 해결하였다. 
+
+추가로, Region을 Seoul로 설정하지 않아 CodeDeploy Application이 Github Actions의 배포 과정에서 인식되지 않는 문제가 있었다. Seoul Region으로 변경 후 애플리케이션을 생성하여 해결.
+
+## 2023-08-03
 - SSL 인증서 설정 후 nginx 설정 수정하기
 ```bash
 server {
@@ -59,43 +71,4 @@ server {
 
 ```bash
 sudo systemctl restart nginx
-```
-
-+) 추가로 해결할 문제 .. gradle build가 자꾸 fail된다. ㅜㅜ 
-```
-* What went wrong:
-A problem occurred configuring root project 'dnd-9th-1-backend'.
-> Could not resolve all files for configuration ':classpath'.
-   > Could not resolve org.springframework.boot:spring-boot-gradle-plugin:3.1.2.
-     Required by:
-         project : > org.springframework.boot:org.springframework.boot.gradle.plugin:3.1.2
-      > No matching variant of org.springframework.boot:spring-boot-gradle-plugin:3.1.2 was found. The consumer was configured to find a library for use during runtime, compatible with Java 11, packaged as a jar, and its dependencies declared externally, as well as attribute 'org.gradle.plugin.api-version' with value '8.2.1' but:
-          - Variant 'apiElements' capability org.springframework.boot:spring-boot-gradle-plugin:3.1.2 declares a library, packaged as a jar, and its dependencies declared externally:
-              - Incompatible because this component declares a component for use during compile-time, compatible with Java 17 and the consumer needed a component for use during runtime, compatible with Java 11
-              - Other compatible attribute:
-                  - Doesn't say anything about org.gradle.plugin.api-version (required '8.2.1')
-          - Variant 'javadocElements' capability org.springframework.boot:spring-boot-gradle-plugin:3.1.2 declares a component for use during runtime, and its dependencies declared externally:
-              - Incompatible because this component declares documentation and the consumer needed a library
-              - Other compatible attributes:
-                  - Doesn't say anything about its target Java version (required compatibility with Java 11)
-                  - Doesn't say anything about its elements (required them packaged as a jar)
-                  - Doesn't say anything about org.gradle.plugin.api-version (required '8.2.1')
-          - Variant 'mavenOptionalApiElements' capability org.springframework.boot:spring-boot-gradle-plugin-maven-optional:3.1.2 declares a library, packaged as a jar, and its dependencies declared externally:
-              - Incompatible because this component declares a component for use during compile-time, compatible with Java 17 and the consumer needed a component for use during runtime, compatible with Java 11
-              - Other compatible attribute:
-                  - Doesn't say anything about org.gradle.plugin.api-version (required '8.2.1')
-          - Variant 'mavenOptionalRuntimeElements' capability org.springframework.boot:spring-boot-gradle-plugin-maven-optional:3.1.2 declares a library for use during runtime, packaged as a jar, and its dependencies declared externally:
-              - Incompatible because this component declares a component, compatible with Java 17 and the consumer needed a component, compatible with Java 11
-              - Other compatible attribute:
-                  - Doesn't say anything about org.gradle.plugin.api-version (required '8.2.1')
-          - Variant 'runtimeElements' capability org.springframework.boot:spring-boot-gradle-plugin:3.1.2 declares a library for use during runtime, packaged as a jar, and its dependencies declared externally:
-              - Incompatible because this component declares a component, compatible with Java 17 and the consumer needed a component, compatible with Java 11
-              - Other compatible attribute:
-                  - Doesn't say anything about org.gradle.plugin.api-version (required '8.2.1')
-          - Variant 'sourcesElements' capability org.springframework.boot:spring-boot-gradle-plugin:3.1.2 declares a component for use during runtime, and its dependencies declared externally:
-              - Incompatible because this component declares documentation and the consumer needed a library
-              - Other compatible attributes:
-                  - Doesn't say anything about its target Java version (required compatibility with Java 11)
-                  - Doesn't say anything about its elements (required them packaged as a jar)
-                  - Doesn't say anything about org.gradle.plugin.api-version (required '8.2.1')
 ```

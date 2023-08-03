@@ -48,6 +48,23 @@ Could not resolve org.springframework.boot:spring-boot-gradle-plugin:3.0.9.
 추가로, Region을 Seoul로 설정하지 않아 CodeDeploy Application이 Github Actions의 배포 과정에서 인식되지 않는 문제가 있었다. Seoul Region으로 변경 후 애플리케이션을 생성하여 해결.
 
 ## 2023-08-03
+### 👻 Trouble Shooting 
+CodeDeploy가 배포 요청을 받은 후 아래와 같은 에러로 배포를 수행하지 않았다. 
+> The IAM role arn:aws:iam::826315159920:role/dnd-9th-1-iam-for-codedeploy does not give you permission to perform operations in the following AWS service: AmazonEC2. Contact your AWS administrator if you need help. If you are an AWS administrator, you can grant permissions to your users or groups by creating IAM policies.
+
+현재 CodeDeploy의 IAM 역할이 EC2에 접근하여 build 파일을 업로드할 수 없는 상황이다. 이를 수정하기 위해 기존 CodeDeploy에 연결한 역할에 따로 정책을 설정하지 않고 CodeDeploy 사용사례로 설정한 기본값을 사용하는 것으로 변경하여 해결하였다. 
+
+> The overall deployment failed because too many individual instances failed deployment, too few healthy instances are available for deployment, or some instances in your deployment group are experiencing problems.
+추가로, 두 번째 배포에서는 이런 에러가 떴는데 로그를 확인해보니 appspec.yml에 os를 잘못 기입한 것이 문제였다. os를 ubuntu가 아닌 linux로 수정하여 해결하였다. 
+
+![image](https://github.com/dnd-side-project/dnd-9th-1-backend/assets/67851124/4f2d6d45-88af-4ac0-a380-ce92b6617a93)
+
+![image](https://github.com/dnd-side-project/dnd-9th-1-backend/assets/67851124/d35feb8a-b77f-4ce8-a954-0fd63bf46476)
+
+배포 완료! EC2에서 `deploy.log`를 확인하니 아래와 같이, deploy.sh에 입력한 로그가 잘 찍히며 blue/green 인프라가 잘 작동한 걸 확인할 수 있다. 
+![image](https://github.com/dnd-side-project/dnd-9th-1-backend/assets/67851124/d8d41955-f772-4e16-a988-46f676124e03)
+
+
 - SSL 인증서 설정 후 nginx 설정 수정하기
 ```bash
 server {

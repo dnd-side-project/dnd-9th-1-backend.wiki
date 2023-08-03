@@ -62,6 +62,7 @@ CodeDeploy가 배포 요청을 받은 후 아래와 같은 에러로 배포를 �
 ![image](https://github.com/dnd-side-project/dnd-9th-1-backend/assets/67851124/d35feb8a-b77f-4ce8-a954-0fd63bf46476)
 
 배포 완료! EC2에서 `deploy.log`를 확인하니 아래와 같이, deploy.sh에 입력한 로그가 잘 찍히며 blue/green 인프라가 잘 작동한 걸 확인할 수 있다. 
+
 ![image](https://github.com/dnd-side-project/dnd-9th-1-backend/assets/67851124/d8d41955-f772-4e16-a988-46f676124e03)
 
 

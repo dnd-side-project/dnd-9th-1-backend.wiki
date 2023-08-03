@@ -65,28 +65,6 @@ CodeDeploy가 배포 요청을 받은 후 아래와 같은 에러로 배포를 �
 
 ![image](https://github.com/dnd-side-project/dnd-9th-1-backend/assets/67851124/d8d41955-f772-4e16-a988-46f676124e03)
 
-
-- SSL 인증서 설정 후 nginx 설정 수정하기
-```bash
-server {
-  listen 443 ssl;
-  server_name your-domain.com;
-
-  ssl_certificate /etc/ssl/certs/your_domain.crt;
-  ssl_certificate_key /etc/ssl/private/your_domain.key;
-
-  location / {
-    proxy_pass http://blue;
-    proxy_set_header Host $host;
-    proxy_set_header X-Real-IP $remote_addr;
-    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-  }
-
-  location /health {
-    return 200;
-  }
-```
-
-```bash
-sudo systemctl restart nginx
-```
+- 가비아에서 도메인 `dnd9th.site` 구매
+- ACM(Aws Certificate Manager)에서 도메인 인증서 발급
+- ALB(Application Load Balancing)에서 인증서 등록

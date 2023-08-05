@@ -76,4 +76,6 @@ ALB에서 인증서를 등록하는 대신, ACM에서 발급한 인증서를 Ngi
 
 - SSL 인증서 생성 후 nginx 설정에 적용
 - blue/green 무중단 배포를 위한 nginx 설정 수정
+
+## 2023-08-05
 - deploy.sh에 health check과 nginx reload 부분 추가

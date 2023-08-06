@@ -76,6 +76,11 @@ ALB에서 인증서를 등록하는 대신, ACM에서 발급한 인증서를 Ngi
 
 - SSL 인증서 생성 후 nginx 설정에 적용
 - blue/green 무중단 배포를 위한 nginx 설정 수정
+- deploy.sh에 health check과 nginx reload 부분 추가
 
 ## 2023-08-05
-- deploy.sh에 health check과 nginx reload 부분 추가
+- deploy.sh를 run_new_was.sh와 health_check.sh, switch.sh 로 나눠서 작성
+
+## 2023-08-06
+- docker-compose를 제외하고 port number를 이용해 블루/그린 배포를 구현하는 것으로 수정
+- 배포 스크립트가 모두 정상적으로 실행되었고, port switching도 확인하였으나 `nohup`으로 애플리케이션을 실행하였음에도 서버에 접속할 수 없는 문제가 있었다. 

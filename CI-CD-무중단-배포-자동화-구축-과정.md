@@ -88,7 +88,9 @@ ALB에서 인증서를 등록하는 대신, ACM에서 발급한 인증서를 Ngi
 
 ![image](https://github.com/dnd-side-project/dnd-9th-1-backend/assets/67851124/ea3f4ad4-0f6a-4941-a05c-373f0bb7f060)
 
-80 포트로 접속하면 현재 구동 중인 포트의 번호가 자동으로 지정되어 화면에 나타나게 된다. 그러나 여전히 https의 접근에는 오류가 발생한다. 
+80 포트로 접속하면 현재 구동 중인 포트의 번호가 자동으로 지정되어 화면에 나타나게 된다. 
+- https 접속을 위해 `cerbot-auto`를 사용하여 인증서를 발급하고 nginx에 적용하였다. 
 
-## 2023-08-07
-- `nginx.conf` https 리디렉션 추가하기
+![image](https://github.com/dnd-side-project/dnd-9th-1-backend/assets/67851124/8038abf0-8216-46cf-9444-cfb811912fd9)
+
+CI/CD 구축 완료 ! 💪💪💪

@@ -86,5 +86,9 @@ ALB에서 인증서를 등록하는 대신, ACM에서 발급한 인증서를 Ngi
 - 배포 스크립트가 모두 정상적으로 실행되었고, port switching도 확인하였으나 `nohup`으로 애플리케이션을 실행하였음에도 서버에 접속할 수 없는 문제가 있었다. 
 > 해결 : 서버에 접속할 수 없던 것은 인스턴스를 한 번 재시작하면서 IP가 변경되었기 때문이었다. 따라서 고정 IP를 발급받고 DNS 설정을 수정하여 이 문제를 해결하였다. 
 
+![image](https://github.com/dnd-side-project/dnd-9th-1-backend/assets/67851124/ea3f4ad4-0f6a-4941-a05c-373f0bb7f060)
+
+80 포트로 접속하면 현재 구동 중인 포트의 번호가 자동으로 지정되어 화면에 나타나게 된다. 그러나 여전히 https의 접근에는 오류가 발생한다. 
+
 ## 2023-08-07
-- https://kotlinworld.com/399 Gradle Caching 추가하기
+- `nginx.conf` https 리디렉션 추가하기

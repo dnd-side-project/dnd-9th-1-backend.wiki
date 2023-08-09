@@ -207,21 +207,37 @@ public class Member extends BaseEntity {
 ```markdown
 dnd
 ├── main
-|   ├── domain
-|   |   ├── user
-|   |   |   ├── domain
-|   |   |   |     └── User.class
-|   |   |   |── dto
-|   |   |   ├── controller
-|   |   |   |       └── UserController.class
-|   |   |   ├── service
-|   |   |   |    └── UserService.class
-|   |   |   └── repository   
-|   |   |           └── UserRepository.class
-|   ├── global
-|   |   ├── config
-|   |   |   └── WebConfig.class
-|   |   └── util
+|    | 
+|    ├── user
+|    |    ├── domain
+|    |    |     ├── User.class
+|    |    |     ├── UserStatus.class    
+|    |    |     └── UserRepository.class
+|    |    |
+|    |    |── dto
+|    |    |    ├── request  
+|    |    |    |      └── UserRequest.class   
+|    |    |    └── response
+|    |    |           └── UserResponse.class
+|    |    |
+|    |    ├── presentation
+|    |    |       └── UserController.class
+|    |    |
+|    |    └── application
+|    |            └── UserService.class
+|    |    
+|    └──  global
+|          ├── config
+|          |      └── WebConfig.class
+|          ├── util
+|          |
+|          ├── response
+|          |     ├── ApiResponse.class
+|          |     └── ErrorResponse.class
+|          |
+|          └── error 
+|                ├── ErrorCode.class 
+|                └── ControllerAdvice.class
 ├── resource
 │   ├── static
 │   ├── templates

@@ -239,10 +239,11 @@ dnd
 |                ├── ErrorCode.class 
 |                └── ControllerAdvice.class
 ├── resource
-│   ├── static
-│   ├── templates
-│   ├── application.yml
-│   └── application-dev.properties
+│      ├── static
+│      ├── templates
+│      ├── application.yml
+│      └── application-dev.properties
+│      
 └── DndApplication.class
 ```
 

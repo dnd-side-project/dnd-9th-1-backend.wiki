@@ -197,12 +197,9 @@ public class Member extends BaseEntity {
 
 ---
 
-- **domain (세팅할때 다시 한번 얘기 하시죠~ domain 디렉토리 둔다 vs main 밑에 바로 각 도메인 패키지를 설정한다)**
-    - 각 엔티티 별로 패키지를 구분한다.
-    - 엔티티 패키지 내부는 역할에 따라 구분한다. (Controller, Service, DTO …)
 - **global**
     - 전체적인 프로그램에 영향을 주는 설정 파일 등을 포함한다.
-    - 역할에 따라 패키지로 구분한다. (util, config, constant, enum …)
+    - 역할에 따라 패키지로 구분한다. (util, config, constant …)
 
 ```markdown
 dnd

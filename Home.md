@@ -5,4 +5,4 @@
   - [Directory Convention](https://github.com/dnd-side-project/dnd-9th-1-backend/wiki/Directory-Convention)
   - [REST API Convention](https://github.com/dnd-side-project/dnd-9th-1-backend/wiki/REST-API-Convention)
 - Mingyum-Kim(김민겸)
-  - 
+  - [CI CD 무중단 배포 자동화 구축 과정](https://github.com/dnd-side-project/dnd-9th-1-backend/wiki/CI-CD-%EB%AC%B4%EC%A4%91%EB%8B%A8-%EB%B0%B0%ED%8F%AC-%EC%9E%90%EB%8F%99%ED%99%94-%EA%B5%AC%EC%B6%95-%EA%B3%BC%EC%A0%95) 

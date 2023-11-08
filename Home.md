@@ -1,4 +1,6 @@
 ### ✅ Wiki 목차
+- 개요
+  - [System Architecture](https://github.com/dnd-side-project/dnd-9th-1-backend/wiki/System-Architecture)
 - Convention
   - [Git Convention](https://github.com/dnd-side-project/dnd-9th-1-backend/wiki/Git-Convention)
   - [Naming Convention](https://github.com/dnd-side-project/dnd-9th-1-backend/wiki/Naming-Convention)

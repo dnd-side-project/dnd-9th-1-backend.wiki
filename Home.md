@@ -1,3 +1,9 @@
+<p align="center">
+<img width="161" alt="스크린샷 2023-11-08 오후 4 59 22" src="https://github.com/dnd-side-project/dnd-9th-1-backend/assets/82302520/cc856aa6-1245-4cb1-8dec-c87870d3ac54"></p>
+<br>
+
+
+
 ### ✅ Swagger 문서
 - [Swagger 문서 주소](https://milestone-staging.site/swagger-ui/index.html)
 

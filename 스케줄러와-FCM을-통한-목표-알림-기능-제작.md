@@ -22,7 +22,9 @@
 - **alarm_time** : 알람을 보내는 시간을 결정합니다.
 - **detail_goal_alarm_days.alarm_days** : 알람을 보내는 요일을 결정합니다.
 
-**위의 컬럼 기반 조회 쿼리**
+### ✅ 코드 구현
+
+**알림을 전송해야 하는 목표 리스트를 조회하는 쿼리**
 ```java
 
 public List<DetailGoalAlarmResponse> getMemberIdListDetailGoalAlarmTimeArrived(DayOfWeek dayOfWeek, LocalTime alarmTime)
@@ -40,9 +42,8 @@ public List<DetailGoalAlarmResponse> getMemberIdListDetailGoalAlarmTimeArrived(D
 
 }
 ```
+**스케줄러 구현 코드**
 
-
-### ✅ 구현 코드
 ```java
     @Scheduled(cron = "0 */30 * * * *", zone = "Asia/Seoul") // 30분 단위로 스케줄러가 동작합니다.
     public void sendAlarm()
@@ -59,3 +60,4 @@ public List<DetailGoalAlarmResponse> getMemberIdListDetailGoalAlarmTimeArrived(D
                         applicationEventPublisher.publishEvent(new AlarmEvent(alarmDto.uid(), alarmDto.detailGoalTitle())));
     }
 ```
+DB에서 조회한 정보를 기반으로 유저들에게 FCM 푸시 알림을 전송합니다.
